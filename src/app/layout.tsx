@@ -1,7 +1,7 @@
 import './globals.css';
 import {Roboto} from 'next/font/google';// импортировал Roboto чтобы управлять текстом
 import  Navigation from '../components/Navigation';
-
+import { Suspense } from 'react';
 const roboto = Roboto({// настройки Roboto
     subsets: ['latin'],// латинский текст, типа a b c
     weight: ['400', '700'],// жирность текста
@@ -14,7 +14,9 @@ export default function RootLayout({children}: {children: React.ReactNode }) {
         <header
         style={{ padding: '20px', background: '#eee' }}>
           <strong>Логотип</strong>
-          <Navigation />
+          <Suspense fallback={<p>Loading...</p>}>
+          <Navigation/>
+          </Suspense>
         </header>
         <main style={{ padding: '20px' }}>
           {children}

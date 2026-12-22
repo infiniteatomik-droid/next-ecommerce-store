@@ -1,15 +1,15 @@
-interface IProduct {
-    id: number;
-    name: string;
-    price: number;
-    color?: string;
-    size?: string;
-    brand: string;
-    image?: string
+import { cacheLife, cacheTag, revalidateTag } from "next/cache";
+import { IProduct, products } from "./Iproducts";
+
+export function getProducts() {
+    'use cache';
+    cacheTag('products')
+    cacheLife('weeks')
+    return products;
 }
 
-export const products: IProduct[] = [
-    {id: 1, name: 'ПК', price: 100000, color: 'Black', size: '128px', brand: 'LG', image: '/publik/pc.jpg'},
-    {id: 2, name: "Ноутбук", price: 80000, color: 'Orange', size: '128px', brand: 'Apple', image: '/publik/laptop.jpg'},
-    {id: 3, name: 'Телефон', price: 50000, color: 'Blue', size: '128px', brand: 'Samsung', image: '/publik/phone.jpg'}
-];
+export async function addProduct(newProduct: IProduct) {
+    'use server';
+    products.push(newProduct);
+    revalidateTag('products', 'max');
+}
