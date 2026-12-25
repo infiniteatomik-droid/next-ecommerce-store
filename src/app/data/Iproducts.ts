@@ -6,8 +6,9 @@ export interface IProduct {
     price: number;
     color?: string;
     size?: string;
+    rating?: { rate: number, count: number };
     brand?: string;
-    image: string
+    image: string;
 }
 
 export interface ProductProps {

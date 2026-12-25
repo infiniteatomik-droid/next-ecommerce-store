@@ -8,8 +8,7 @@ export default async function Catalog() {
 
       const data = await response.json();
       const normalizedData = data.map((product: any) => {//преобразую имена товаров этого API на структуру своего IProduct
-        console.log(data[0])
-        return{
+        return {
           name: product.title,
           image: product.image,
           price: product.price,
@@ -24,7 +23,6 @@ export default async function Catalog() {
               <img src={product.image} alt={product.name} />
               <h1>{product.name}</h1>
               <h2>{product.price}$</h2>
-              <h2>{}</h2>
             </div>
           ))}
         </div>

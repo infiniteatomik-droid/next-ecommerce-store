@@ -1,5 +1,5 @@
-import { products } from "./data/Iproducts"
-import { ProductCard } from "@/components/ProductCard"
+import { Suspense } from "react"
+import Catalog from "./catalog/page"
 
 export default function MainPage() {
     return(
@@ -11,17 +11,7 @@ export default function MainPage() {
             <div className='grid grid-cols-1 
         md:grid-cols-2 lg:grid-cols-3 
         xl:grid-cols-4 gap-6'>
-                {products.map((product) => (
-                <ProductCard 
-                key={product.id} 
-                id={product.id}
-                name={product.name}
-                price={product.price}
-                color={product.color}
-                size={product.size}
-                brand={product.brand}
-                />
-            ))}
+           <Suspense fallback='Wait a moment'><Catalog /></Suspense>
             </div>
         </div>
     )
